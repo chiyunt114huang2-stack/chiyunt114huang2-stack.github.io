@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch9 抽樣分配 | 黃建瑋筆記</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #e2e8f0;
+      color: #1e293b;
+    }
+    .grid-paper {
+      background-color: #f8fafc;
+      background-image: 
+        linear-gradient(to right, rgba(148, 163, 184, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .section-pill {
+      background-color: #1e3a8a;
+      color: white;
+      display: inline-block;
+      padding: 6px 20px;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      box-shadow: 0 2px 4px rgba(30, 58, 138, 0.2);
+    }
+    .hl-yellow {
+      background: linear-gradient(transparent 55%, #fef08a 55%);
+      padding: 0 2px;
+      font-weight: 600;
+    }
+    .hl-pink {
+      background: linear-gradient(transparent 55%, #fbcfe8 55%);
+      padding: 0 2px;
+      font-weight: 600;
+    }
+    .red-box {
+      border: 1.5px solid #dc2626;
+      background-color: rgba(255, 255, 255, 0.85);
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body class="py-8 px-4">
+
+  <!-- 頂部返回按鈕 -->
+  <div class="max-w-4xl mx-auto mb-4 flex justify-between items-center">
+    <a href="statistics.html" class="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-blue-700 bg-white px-4 py-2 rounded-lg shadow-sm border border-slate-200 transition">
+      ← 返回章節目錄
+    </a>
+    <span class="text-xs text-slate-500">Chien-Wei Huang • Statistics Notes</span>
+  </div>
+
+  <!-- 筆記本主體 -->
+  <article class="max-w-4xl mx-auto grid-paper rounded-xl shadow-xl border border-slate-300 p-6 md:p-10">
+    
+    <!-- 頁首資訊欄 -->
+    <header class="border-b-2 border-slate-400 pb-4 mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <h1 class="text-2xl md:text-3xl font-bold text-slate-900 tracking-wide flex items-center gap-2">
+          Ch9 抽樣分配 <span class="text-amber-500 text-2xl">✏️</span> 重點筆記
+        </h1>
+      </div>
+      <div class="text-xs md:text-sm text-slate-600 md:text-right space-y-1">
+        <div class="font-semibold text-slate-700">統計學（一）｜ 銘傳大學 財務金融系</div>
+        <div>姓名：<span class="border-b border-slate-500 px-3 font-medium text-slate-800">黃建瑋</span> 學號：<span class="border-b border-slate-500 px-4"></span></div>
+      </div>
+    </header>
+
+    <!-- 本章地圖膠囊列 -->
+    <div class="flex flex-wrap items-center gap-2 text-xs md:text-sm mb-6">
+      <span class="font-bold text-slate-700 mr-1">本章地圖 ▸</span>
+      <span class="px-3 py-1 rounded-full border border-slate-600 bg-white/80 font-medium">抽樣分配定義</span>
+      <span class="text-slate-400">→</span>
+      <span class="px-3 py-1 rounded-full border border-slate-600 bg-white/80 font-medium">9.1 樣本平均數 $\bar{X}$</span>
+      <span class="text-slate-400">→</span>
+      <span class="px-3 py-1 rounded-full border-2 border-red-500 text-red-600 bg-white/90 font-bold">中央極限定理 (CLT) ★★★</span>
+    </div>
+
+    <!-- 學習目標橫幅 -->
+    <div class="bg-amber-100/90 border border-amber-300 rounded-md p-3.5 mb-8 text-sm text-slate-800 leading-relaxed shadow-sm">
+      <span class="font-bold text-amber-900">🎯 本章目標：</span>探討<strong>母群體參數</strong>與<strong>樣本統計量</strong>的關係 $\Longrightarrow$ 給定母體參數（$\mu, \sigma^2$）時，<span class="hl-pink">「樣本統計量的機率分配」</span>即稱為<strong>抽樣分配 (Sampling Distribution)</strong>。
+    </div>
+
+    <!-- ==================== §9.1 樣本平均數的分配 ==================== -->
+    <section class="mb-8">
+      <div class="mb-5">
+        <h2 class="section-pill">§9.1 樣本平均數的分配 ($\bar{X}$)</h2>
+      </div>
+
+      <!-- 1. 三大特徵 + 2. 數學式 -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-6">
+        
+        <!-- 左側：1. 特徵 -->
+        <div class="md:col-span-5 bg-white/85 border border-slate-300 rounded-lg p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-blue-900 text-base border-b border-slate-200 pb-2 mb-3">1. $\bar{X}$ 抽樣分配的三大特徵</h3>
+            <ul class="text-sm space-y-2.5 text-slate-700">
+              <li>① $\bar{X}$ 的<span class="hl-pink">中心點 $= \mu$</span>（不偏性）。</li>
+              <li>② 樣本數 <strong>$n$ 越大時，$\bar{X}$ 的分配越集中</strong>（變異變小）。</li>
+              <li>③ 當 <strong>$n$ 很大時，$\bar{X}$ 的分配接近常態</strong>。</li>
+            </ul>
+          </div>
+          <div class="mt-4 bg-slate-50 border border-slate-200 rounded p-3 text-center">
+            <svg viewBox="0 0 230 95" class="w-full max-w-[210px] mx-auto">
+              <line x1="15" y1="80" x2="215" y2="80" stroke="#334155" stroke-width="1.5"/>
+              <!-- n 較小：較矮胖 -->
+              <path d="M 25 78 C 55 78, 80 42, 115 42 C 150 42, 175 78, 205 78" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4,2"/>
+              <!-- n 較大：較高瘦集中 -->
+              <path d="M 55 78 C 85 78, 95 14, 115 14 C 135 14, 145 78, 175 78" fill="#dbeafe" fill-opacity="0.45" stroke="#1e40af" stroke-width="2.2"/>
+              <line x1="115" y1="14" x2="115" y2="80" stroke="#dc2626" stroke-dasharray="3,2"/>
+              <text x="111" y="92" font-size="10" font-weight="bold" fill="#dc2626">μ</text>
+              <text x="150" y="26" font-size="9" fill="#1e40af" font-weight="bold">n 越大越集中</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 右側：數學式 -->
+        <div class="md:col-span-7 space-y-3 flex flex-col justify-between">
+          <div class="bg-white/85 border border-slate-300 rounded-lg p-4 shadow-sm">
+            <h3 class="font-bold text-blue-900 text-base border-b border-slate-200 pb-2 mb-3">2. $\bar{X}$ 的期望值、變異數與標準誤</h3>
+            <div class="space-y-3">
+              <div class="red-box p-3 flex items-center justify-between gap-3">
+                <span class="bg-blue-900 text-white text-xs font-bold px-2.5 py-1 rounded-full shrink-0">① 期望值</span>
+                <div class="text-sm md:text-base font-bold text-slate-900">
+                  $$E[\bar{X}] = \mu_{\bar{X}} = \mu$$
+                </div>
+              </div>
+
+              <div class="red-box p-3 flex items-center justify-between gap-3">
+                <span class="bg-indigo-700 text-white text-xs font-bold px-2.5 py-1 rounded-full shrink-0">② 變異數</span>
+                <div class="text-sm md:text-base font-bold text-slate-900">
+                  $$\text{Var}[\bar{X}] = \sigma_{\bar{X}}^2 = \frac{\sigma^2}{n}$$
+                </div>
+              </div>
+
+              <div class="red-box p-3 flex items-center justify-between gap-3">
+                <span class="bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded-full shrink-0">③ 標準差 (標準誤)</span>
+                <div class="text-sm md:text-base font-bold text-slate-900">
+                  $$\text{SD}[\bar{X}] = \sigma_{\bar{X}} = \frac{\sigma}{\sqrt{n}}$$
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ③ 中央極限定理 (CLT) -->
+      <div class="red-box p-5 mb-6 shadow-sm">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="bg-red-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">核心定理</span>
+          <h3 class="font-bold text-red-700 text-base">③ 中央極限定理 (Central Limit Theorem = CLT)</h3>
+        </div>
+        <p class="text-sm text-slate-800 mb-4">
+          無論原本的母體分配形狀為何，只要樣本數 <span class="hl-yellow"><strong>$n$ 足夠大時</strong>，$\bar{X}$ 的抽樣分配就會趨近常態分配</span>（可視為常態分配來查表計算機率）！
+        </p>
+
+        <!-- 筆記藍框轉換圖 -->
+        <div class="bg-blue-50/70 border-2 border-blue-800 rounded-lg p-4 text-center overflow-x-auto">
+          <div class="inline-flex flex-col sm:flex-row items-center justify-center gap-3 md:gap-5 text-sm md:text-base font-bold text-slate-900">
+            <div class="bg-white px-4 py-2.5 rounded border border-slate-400 shadow-sm">
+              母體 $X \sim ?(\mu, \, \sigma^2)$
+            </div>
+            <div class="flex flex-col items-center text-blue-800">
+              <span class="text-xs font-bold bg-amber-200 text-amber-950 px-2 py-0.5 rounded mb-1">$n$ 很大</span>
+              <span class="text-lg leading-none">───────▶</span>
+            </div>
+            <div class="bg-red-50 px-4 py-2.5 rounded border-2 border-red-600 text-red-900 shadow-sm">
+              $$\bar{X} \sim N\left(\mu, \, \left(\frac{\sigma}{\sqrt{n}}\right)^2\right)$$
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 課堂例題：以擲骰子為例 -->
+      <div class="bg-blue-50/85 border-l-4 border-blue-700 rounded-r-lg p-5 shadow-sm">
+        <div class="font-bold text-blue-900 text-base mb-2">🎲 課堂範例：以擲骰子為例</div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <div class="md:col-span-7 text-sm text-slate-800 space-y-2">
+            <p><strong>1. 母體設定：</strong>擲一顆公正骰子點數 $X$ 為均勻間斷分配（非常態），已知平均數 $\mu = 3.5$、標準差 $\sigma \approx 1.71$，記為：</p>
+            <div class="bg-white px-3 py-1.5 rounded border border-blue-200 inline-block font-bold">
+              $X \sim ?(3.5, \, 1.7^2)$
+            </div>
+            <p><strong>2. 抽樣 $n = 9$ 顆骰子求平均點數 $\bar{X}$：</strong></p>
+            <div class="bg-white p-3 rounded border border-blue-200 text-sm">
+              $$n = 9 \Longrightarrow \bar{X} \sim N\left(3.5, \, \left(\frac{1.71}{\sqrt{9}}\right)^2\right) = N(3.5, \, 0.57^2)$$
+            </div>
+          </div>
+          <div class="md:col-span-5 bg-white p-4 rounded border border-blue-200 text-xs text-slate-700 space-y-2">
+            <div class="font-bold text-blue-900 text-sm border-b border-slate-100 pb-1">💡 數值拆解</div>
+            <p>• <strong>中心點不變：</strong>$\mu_{\bar{X}} = 3.5$</p>
+            <p>• <strong>標準誤縮小為 $\frac{1}{3}$：</strong>
+              $$\sigma_{\bar{X}} = \frac{1.71}{\sqrt{9}} = \frac{1.71}{3} = 0.57$$
+            </p>
+            <p class="text-emerald-700 font-bold">✔ 轉換後即可直接套用 Ch8.2 的標準化 $Z$ 公式查表！</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </article>
+
+</body>
+</html>
